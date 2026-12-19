@@ -4,14 +4,17 @@ from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from dotenv import load_dotenv
 
+import logging; logging.basicConfig(level=logging.DEBUG)
+
 load_dotenv()
 
 app = App(token=os.environ["SLACK_BOT_TOKEN"])
 
+
 @app.event("member_joined_channel")
 def joined(event, say):
     if event["channel"] == os.environ["SLACK_CHANNEL"]:
-        say(f'Hooray <@{event["user"]}>! Merry Christmas :christmassy:')
+        say(f'Yo wassup <@{event["user"]}>! Merry Christmas :christmassy:')
 
 @app.command("/gimme-my-id")
 def me(ack, respond, command):
